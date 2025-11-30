@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="logo.webp">
+  <title>Skinify - Smart Skincare Assistant</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div class="brand-text">
+          <h1>Skinify</h1>
+          <p>AI-inspired personal skincare assistant</p>
+        </div>
+      </div>
+
+      <!-- NAV TABS AS BUTTONS -->
+      <nav class="top-nav">
+        <button class="pill active-pill" data-tab="analyzer">Skin Analyzer</button>
+        <button class="pill" data-tab="routine">Routine Planner</button>
+        <button class="pill" data-tab="tips">Tips</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TAB 1: SKIN ANALYZER (your original UI) -->
+      <section id="tab-analyzer" class="tab-section active-tab">
+        <div class="main-grid">
+          <!-- LEFT: Controls -->
+          <section class="panel panel-left">
+            <div class="panel-section">
+              <h2>Step 1 · Tell us about your skin</h2>
+              <p class="section-subtitle">
+                Choose your current skin type to get quick recommendations.
+              </p>
+
+              <form id="skin-form" class="skinify-form">
+                <label for="skinType">Skin type</label>
+                <div class="select-wrapper">
+                  <select id="skinType">
+                    <option value="">I’m not sure…</option>
+                    <option value="oily">Oily</option>
+                    <option value="dry">Dry</option>
+                    <option value="combination">Combination</option>
+                    <option value="normal">Normal</option>
+                    <option value="sensitive">Sensitive</option>
+                  </select>
+                  <span class="select-icon">⌄</span>
+                </div>
+
+                <button type="submit" class="btn primary-btn">
+                  ✨ Get Routine & Products
+                </button>
+              </form>
+
+              <p id="info-text" class="info-text">
+                You can also upload a clear selfie for automatic skin analysis.
+              </p>
+              <p id="error-text" class="error-text" style="display: none;"></p>
+            </div>
+
+            <div class="divider-row">
+              <span></span>
+              <p>or</p>
+              <span></span>
+            </div>
+
+            <div class="panel-section">
+              <h2>Step 2 · Upload a selfie</h2>
+              <p class="section-subtitle">
+                We’ll scan for oiliness, dryness, acne & sensitivity and build a routine.
+              </p>
+
+              <div class="upload-row">
+                <label class="file-label">
+                  <input type="file" id="imageInput" accept="image/*" />
+                  <span>📷 Choose a clear face photo</span>
+                </label>
+
+                <button id="analyzeBtn" class="btn ghost-btn">
+                  🔍 Analyze my skin
+                </button>
+              </div>
+
+              <p class="hint-text">
+                Tip: Use natural light, no heavy makeup, and keep your face centered.
+              </p>
+
+              <div id="image-preview-wrapper" class="image-preview-wrapper" style="display: none;">
+                <p class="preview-title">Selected image</p>
+                <img id="imagePreview" alt="Skin preview" />
+              </div>
+
+              <p id="photo-error" class="error-text" style="display: none;"></p>
+              <p id="photo-info" class="info-text" style="display: none;"></p>
+            </div>
+          </section>
+
+          <!-- RIGHT: Results -->
+          <section class="panel panel-right">
+            <div class="panel-header">
+              <h2>Analysis & Recommendations</h2>
+              <p>Your personalized routine and product suggestions will appear here.</p>
+            </div>
+
+            <div id="analyze-summary" class="summary-box" style="display: none;">
+              <div class="summary-row">
+                <div>
+                  <p class="summary-label">Detected skin type</p>
+                  <p class="summary-value" id="summary-skin-type"></p>
+                </div>
+                <div>
+                  <p class="summary-label">Key issues</p>
+                  <p class="summary-value" id="summary-issues"></p>
+                </div>
+              </div>
+
+              <div class="routine-section">
+                <h3>Suggested daily routine</h3>
+                <div class="routine-columns">
+                  <div class="routine-block">
+                    <h4>☀️ Morning</h4>
+                    <ul id="routine-morning"></ul>
+                  </div>
+                  <div class="routine-block">
+                    <h4>🌙 Night</h4>
+                    <ul id="routine-night"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="products-header">
+              <h3>Recommended products</h3>
+              <p class="products-subtitle">
+                Curated products based on your skin profile and common market options.
+              </p>
+            </div>
+
+            <div id="product-grid" class="product-grid">
+              <!-- product cards injected by script.js -->
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROUTINE PLANNER -->
+      <section id="tab-routine" class="tab-section">
+        <section class="panel panel-right">
+          <div class="panel-header">
+            <h2>Routine Planner</h2>
+            <p>Create a simple AM/PM routine based on your skin type.</p>
+          </div>
+          <p class="info-text">
+            Use the Skin Analyzer first, then note down the products you like and follow this pattern:
+          </p>
+          <ul class="info-text" style="margin-top: 0.5rem;">
+            <li>☀️ <strong>Morning:</strong> Cleanser → Serum → Moisturizer → Sunscreen</li>
+            <li>🌙 <strong>Night:</strong> Cleanser → Treatment/Serum → Moisturizer</li>
+            <li>Use exfoliating actives (AHA/BHA/Retinol) only at night and not more than 2–3 times a week.</li>
+            <li>Always patch test strong actives before full-face use.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- TAB 3: TIPS -->
+      <section id="tab-tips" class="tab-section">
+        <section class="panel panel-right">
+          <div class="panel-header">
+            <h2>Skin Care Tips</h2>
+            <p>General habits to keep your skin healthy.</p>
+          </div>
+          <ul class="info-text" style="margin-top: 0.5rem;">
+            <li>Drink enough water and sleep 7–8 hours daily.</li>
+            <li>Never sleep with makeup on – always cleanse at night.</li>
+            <li>Use sunscreen every day, even when indoors or it’s cloudy.</li>
+            <li>Introduce new products one by one so you can track reactions.</li>
+            <li>Don’t mix too many strong actives in the same routine.</li>
+            <li>Change pillow covers regularly and avoid touching your face often.</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
